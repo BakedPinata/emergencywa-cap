@@ -1,0 +1,24 @@
+name: "Emergency WA CAP → HA"
+version: "0.1.0"
+slug: "emergencywa_cap"
+description: "Polls Emergency WA CAP-AU feed and fires HA events."
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+homeassistant_api: true   # gives you SUPERVISOR_TOKEN and internal API proxy
+options:
+  url: "https://api.emergency.wa.gov.au/v1/capau"
+  poll_seconds: 60
+  event_type: "emergencywa_alert"
+  include_categories: []   # e.g. ["Fire", "Met"]
+  include_severities: []   # e.g. ["Extreme", "Severe"]
+schema:
+  url: str
+  poll_seconds: int
+  event_type: str
+  include_categories:
+    - str
+  include_severities:
+    - str
